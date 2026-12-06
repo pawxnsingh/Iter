@@ -1,0 +1,17 @@
+version: "5.3"
+services:
+  postgres: 
+    image: postgres:18
+    container_name: iter-postgres
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: iter
+      POSTGRES_PASSWORD: iter_dev_password
+      POSTGRES_DB: iter
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
