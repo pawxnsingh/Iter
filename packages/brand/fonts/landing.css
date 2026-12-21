@@ -1,0 +1,7 @@
+/* Preserve the metrics of the code and chart labels. */
+@font-face {
+  font-family: "Geist Mono Latin";
+  font-weight: 400;
+  font-display: swap;
+  src: url("./GeistMono-Latin.woff2") format("woff2");
+}

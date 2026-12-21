@@ -6,9 +6,9 @@ readme = "README.md"
 authors = [{ name = "pawan singh dogra", email = "psdograofficial@gmail.com" }]
 requires-python = ">=3.12"
 dependencies = [
+    "config",
     "db",
     "fastapi[standard]>=0.165.1",
-    "github",
 ]
 
 [project.scripts]
@@ -20,4 +20,4 @@ build-backend = "uv_build"
 
 [tool.uv.sources]
 db = { workspace = true }
-github = { workspace = true }
+config = { workspace = true }

@@ -1,0 +1,495 @@
+/* Small data panels share a baseline, muted dividers and a half-pixel keyline. */
+:where(#top) :is(#engineering .reading, #factory .reviewLoop) {
+  font-variant-numeric: tabular-nums;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--ink) 8%, transparent);
+  border-radius: var(--iter-control);
+}
+
+/* Org adoption cards */
+:where(#top) #org .mosaic .tile {
+  border: 0;
+}
+:where(#top) #org .tile::before {
+  inset: 0;
+}
+:where(#top) #org .mosaic article:last-child {
+  background:
+    linear-gradient(transparent 25%, light-dark(var(--iter-art-stone-250), var(--iter-line))) bottom / 100%
+      calc(100% - 90.4px) no-repeat,
+    var(--card);
+}
+:where(#top) #org .adoptionStack > div:first-child {
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--iter-art-black) 7.06%, transparent),
+    0 8px 22px -10px color-mix(in srgb, var(--iter-art-black) 23.92%, transparent);
+}
+:where(#top) #org .adoptionStack > div + div {
+  box-shadow:
+    0 1px 1px color-mix(in srgb, var(--iter-art-black) 5.1%, transparent),
+    0 8px 20px -6px color-mix(in srgb, var(--iter-art-black) 14.12%, transparent);
+}
+:where(#top) #org .adoptionStack > div + div .cohort:before {
+  content: none;
+}
+:where(#top) #org .adoptionStack > div + div .smallGlyph {
+  margin: 0;
+}
+:where(#top) #org .adoptionStack .cohort {
+  font-variant-numeric: normal;
+}
+:where(#top) #org .adoptionStack > div:first-child .cohort span {
+  color: var(--ink);
+}
+:where(#top) #org .adoptionStack .adoptionBar {
+  border-radius: var(--iter-compact);
+}
+:where(#top) #org .adoptionStack > div + div .cohort {
+  height: 37px;
+  padding: var(--iter-space-2) 0;
+}
+:where(#top) #org .adoptionStack > div + div {
+  padding: var(--iter-space-2) var(--iter-space-3) 0;
+}
+:where(#top) #org .mosaic article:last-child .adoptionStack {
+  font-family: var(--iter-sans);
+}
+:where(#top) #org .adoptionStack > div + div .cohort {
+  line-height: var(--iter-art-leading-21);
+}
+@media (max-width: 760px) {
+  :where(#top) #org .mosaic article:last-child {
+    background-size:
+      100% 209px,
+      auto;
+  }
+}
+
+/* Factory review steps */
+:where(#top) #factory .cards .reviewLoop {
+  padding: var(--iter-space-1) var(--iter-space-4);
+  margin-top: auto;
+}
+:where(#top) #factory .cards .reviewLoop .line {
+  border: 0;
+  margin: 0;
+  padding: var(--iter-space-2) 0;
+  gap: var(--iter-space-3);
+  background: none;
+  border-radius: 0;
+  height: auto;
+  min-height: 44px;
+}
+:where(#top) #factory .cards .reviewLoop .line + .line {
+  border-top: var(--iter-border-width) solid light-dark(var(--line), var(--iter-art-stone-800));
+}
+:where(#top) #factory .cards .reviewLoop .line i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--iter-compact);
+  color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 18%, transparent);
+}
+:where(#top) .reviewLoop .line {
+  --tone: light-dark(var(--iter-art-amber), var(--iter-attention));
+}
+:where(#top) .reviewLoop .line:nth-child(2) {
+  --tone: light-dark(var(--iter-selection), var(--iter-focus));
+}
+:where(#top) .reviewLoop .line:nth-child(3) {
+  --tone: light-dark(var(--iter-success), var(--iter-pass));
+}
+:where(#top) #factory .cards .reviewLoop .line i svg {
+  margin: 0;
+  color: inherit;
+  width: 16px;
+  height: 16px;
+}
+:where(#top) #factory .reviewLoop b {
+  font-weight: var(--iter-type-body-weight);
+  color: var(--ink);
+}
+:where(#top) #factory .reviewLoop span {
+  margin-left: auto;
+  color: var(--muted);
+}
+:where(#top) #factory .spending .stages button span,
+:where(#top) #factory .cards .autonomy {
+  font-variant-numeric: normal;
+}
+
+/* Engineering summaries */
+:where(#top) #engineering .cards article:nth-child(n + 3) > p {
+  text-wrap: pretty;
+}
+:where(#top) #engineering .cards article .reading {
+  min-height: 182px;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  grid-template-rows: auto 1fr auto 37px;
+  padding: var(--iter-space-4) var(--iter-space-2) var(--iter-space-2);
+}
+:where(#top) #engineering .reading > div:not(.result) {
+  padding: 0;
+  margin: 0 var(--iter-space-2);
+}
+:where(#top) #engineering .reading .result {
+  padding: var(--iter-space-2) var(--iter-space-3);
+}
+:where(#top) #engineering .reading :is(b, strong) {
+  margin-left: var(--iter-space-2);
+}
+:where(#top) #engineering .cards article .reading strong {
+  color: light-dark(var(--iter-success), var(--iter-pass));
+}
+:where(#top) #engineering .cards article .reading.medianPanel strong {
+  color: light-dark(var(--iter-selection), var(--iter-focus));
+}
+:where(#top) #engineering .reading.medianPanel .range {
+  align-self: end;
+  height: 4px;
+  border: 0;
+  background: light-dark(var(--iter-art-stone-250), var(--iter-art-stone-750));
+}
+:where(#top) #engineering .reading .range:before {
+  background: var(--iter-art-ocean-650);
+  bottom: -4px;
+}
+:where(#top) #engineering .reading .range span {
+  top: -31px;
+  left: 39.216%;
+}
+:where(#top) #engineering .reading .range span:last-child {
+  left: 84.314%;
+}
+:where(#top) #engineering .reading .range span:after {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 5px);
+  margin: 0;
+}
+:where(#top) #engineering .reading .ends {
+  height: 33px;
+}
+:where(#top) #engineering .reading.medianPanel .ends {
+  height: 45px;
+  padding-top: var(--iter-space-3);
+}
+:where(#top) #engineering .cards article .reading.outputPanel {
+  grid-template-rows: 29px 38px 38px 47px;
+  align-content: space-between;
+}
+:where(#top) #engineering .cards article .reading.outputPanel > div:nth-child(-n + 3) {
+  border: 0;
+}
+:where(#top) #engineering
+  .cards
+  article
+  .reading.outputPanel
+  > div:is(:nth-child(2), :nth-child(3)) {
+  border-top: var(--iter-border-width) solid var(--line);
+  padding-top: var(--iter-space-2);
+}
+:where(#top) #engineering .cards article .reading.outputPanel > div:nth-child(3) strong {
+  color: light-dark(var(--iter-art-danger), var(--iter-art-danger-strong));
+}
+:where(#top) #engineering .cards article .reading.costPanel {
+  grid-template-rows: 36px 52px 33px 37px;
+}
+:where(#top) #engineering .costPanel > div:first-child {
+  display: flex;
+  gap: var(--iter-space-2);
+  align-items: baseline;
+  color: var(--muted);
+}
+:where(#top) #engineering .costPanel strong {
+  margin-left: auto;
+}
+:where(#top) #engineering .reading .cost {
+  line-height: var(--iter-art-leading-28);
+}
+:where(#top) #engineering .reading .spark {
+  height: 48px;
+  width: calc(100% - 16px);
+}
+:where(#top) #engineering .reading .result:before {
+  vertical-align: middle;
+}
+:where(#top) #engineering .reading.outputPanel .result {
+  height: 37px;
+  align-self: end;
+}
+:where(#top) #engineering .cards article:nth-child(3) .result:before {
+  background: var(--iter-art-ocean-650);
+  vertical-align: 1px;
+}
+@media (max-width: 760px) {
+  :where(#top) #engineering .cards article .reading.medianPanel {
+    min-height: 171px;
+  }
+  :where(#top) #engineering .cards article .reading.outputPanel {
+    min-height: 178px;
+    grid-template-rows: 29px 38px 38px 49px;
+  }
+  :where(#top) #engineering .cards article:nth-child(4) {
+    padding-top: var(--iter-optical-8-4);
+  }
+  :where(#top) #engineering .cards article:nth-child(4) > p {
+    margin-bottom: var(--iter-optical-11-6);
+  }
+}
+
+/* Routing benchmark and installer */
+:where(#top) #routing .routerReceipt,
+:where(#top) #routing .benchmark {
+  font-variant-numeric: tabular-nums;
+}
+:where(#top) #routing .benchmark {
+  width: min(100%, 320px);
+  border-radius: var(--iter-art-radius-11);
+  border-color: light-dark(var(--line), var(--iter-art-stone-800));
+  align-self: center;
+  margin-block: auto;
+  position: relative;
+  top: 11px;
+}
+:where(#top) #routing .benchmark > span {
+  height: 33px;
+  display: flex;
+  align-items: flex-start;
+  gap: calc(var(--iter-space) * 1.5);
+  border-bottom: 0;
+}
+:where(#top) #routing .benchmark > span .smallGlyph {
+  margin: calc(var(--iter-space) * 0.75) 0 0;
+  width: 15px;
+  height: 15px;
+}
+:where(#top) #routing .benchmark > div {
+  border-top: var(--iter-border-width) solid light-dark(var(--line), var(--iter-art-stone-800));
+  padding: var(--iter-space-3) 0 calc(var(--iter-space) * 1.25);
+}
+:where(#top) #routing .benchmark > div + div {
+  border-color: light-dark(var(--line), var(--iter-art-stone-800));
+  margin-top: calc(var(--iter-space) * 2.25);
+}
+:where(#top) #routing .benchmark .spread {
+  margin: 0;
+}
+:where(#top) #routing .benchmark .squares {
+  gap: calc(var(--iter-space) * 0.5);
+}
+:where(#top) #routing .benchmark .squares i {
+  background: light-dark(var(--iter-art-stone-250), var(--iter-line));
+  border-radius: var(--iter-art-radius-1-5);
+}
+:where(#top) #routing .benchmark .squares i[data-solved="true"] {
+  background: var(--iter-art-stone-500);
+}
+:where(#top) #routing .benchmark div:last-child .squares i[data-solved="true"] {
+  background: var(--iter-art-moss-100);
+}
+:where(#top) #routing .benchmark div:last-child .squares i[data-solved="false"] {
+  background: light-dark(var(--iter-art-stone-250), var(--iter-line));
+}
+:where(#top) #routing .cards .wine .command {
+  position: relative;
+  top: 2px;
+  background: var(--iter-raised);
+  padding: 0 var(--iter-space-1) 0 var(--iter-space-3);
+  display: flex;
+  align-items: center;
+  gap: var(--iter-space-2);
+  justify-content: start;
+  color: var(--iter-secondary);
+  font:
+    var(--iter-type-body-size)/var(--iter-art-leading-21) var(--iter-sans);
+  letter-spacing: normal;
+  border-radius: var(--iter-compact);
+}
+:where(#top) #routing .cards .wine .command code {
+  flex: none;
+  letter-spacing: normal;
+  color: var(--iter-chalk);
+  font:
+    var(--iter-art-type-12)/var(--iter-art-leading-16) var(--iter-code-latin);
+}
+:where(#top) #routing .command [role="status"] {
+  min-width: 24px;
+  display: grid;
+  place-items: center;
+  color: var(--iter-secondary);
+}
+:where(#top) #routing .cards .wine .command svg {
+  margin: 0;
+  width: 14px;
+  height: 14px;
+  display: block;
+  color: var(--iter-secondary);
+}
+:where(#top) #routing .command span:first-child {
+  color: var(--iter-secondary);
+  width: 9px;
+  flex: none;
+}
+:where(#top) #routing .command [role="status"]:not(:has(svg)) {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  background: var(--iter-raised);
+  border-radius: var(--iter-art-radius-6);
+  color: var(--iter-chalk);
+  white-space: normal;
+  padding: var(--iter-space-1) var(--iter-space-2);
+  inset-inline: 0;
+}
+:where(#top) #routing .miniDial {
+  height: auto;
+  aspect-ratio: 400/112;
+  bottom: auto;
+  top: calc(50% + 38px);
+}
+:where(#top) #routing .miniDial path {
+  opacity: var(--strength);
+  stroke-linecap: butt;
+}
+@media (max-width: 760px) {
+  :where(#top) #routing .benchmark {
+    width: min(320px, calc(100% + 10px));
+  }
+  :where(#top) #routing .benchmark {
+    top: 2px;
+    left: -5px;
+  }
+  :where(#top) #routing .cards .wine .command {
+    top: 8px;
+  }
+  :where(#top) #routing .miniDial {
+    top: calc(50% + 43px);
+  }
+}
+
+/* AI Skills prompt ratings and editor */
+:where(#top) #skills > .cards:last-child article:last-child {
+  padding-top: var(--iter-optical-16-4);
+}
+:where(#top) #skills > .cards:last-child article h3 {
+  margin-left: var(--iter-optical-minus-1-656);
+}
+@media (min-width: 761px) {
+  :where(#top) #skills > .cards:last-child article:first-child {
+    padding-top: var(--iter-optical-16-4);
+  }
+}
+:where(#top) #skills .editor {
+  background-clip: padding-box;
+  margin-top: var(--iter-space-4);
+  padding-bottom: var(--iter-space-4);
+}
+:where(#top) #skills .editor > div:first-child {
+  border-top-left-radius: var(--iter-compact);
+}
+
+:where(#top) #skills .editor .revision {
+  position: relative;
+}
+:where(#top) #skills .revision:before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  height: 17px;
+  left: 24px;
+  border-left: var(--iter-border-width) solid light-dark(var(--line), var(--iter-art-stone-750));
+}
+:where(#top) #skills .editor .tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--iter-space-1) var(--iter-space-4);
+  height: auto;
+  margin: var(--iter-space-3) 0 0;
+  padding: var(--iter-space-2) 0 0;
+}
+:where(#top) #skills .editor .tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--iter-space-1);
+  line-height: var(--iter-art-leading-21);
+  min-height: 28px;
+  padding: 0;
+  margin: 0;
+  color: var(--muted);
+}
+:where(#top) #skills .editor .tabs button:before {
+  content: none;
+}
+:where(#top) #skills .editor .tabs button[aria-pressed="true"] {
+  color: var(--ink);
+}
+:where(#top) #skills .editor .tabs button svg {
+  margin: 0;
+  color: inherit;
+}
+:where(#top) #skills .editor .tabs button:first-child[aria-pressed="true"] svg {
+  color: var(--iter-attention);
+}
+:where(#top) #skills .editor .tabs button:last-child[aria-pressed="true"] svg {
+  color: var(--iter-focus);
+}
+:where(#top) #skills .editor mark.selected {
+  background: color-mix(in srgb, var(--iter-attention) 18%, transparent);
+  border: 0;
+  box-shadow: inset 0 -1px var(--iter-attention);
+  box-decoration-break: clone;
+}
+:where(#top) #skills .editor mark.selected:last-of-type {
+  background: color-mix(in srgb, var(--iter-focus) 18%, transparent);
+  box-shadow: inset 0 -1px var(--iter-focus);
+}
+:where(#top) #skills .promptDeck > div:nth-child(even) {
+  margin: calc(var(--iter-space) * -2) 0 0;
+}
+:where(#top) #skills .promptDeck > div:is(:nth-child(3), :nth-child(5)) {
+  margin-top: calc(var(--iter-space) * -2);
+}
+:where(#top) #skills .editor > div:first-child {
+  border-bottom: var(--iter-border-width) solid light-dark(var(--line), var(--iter-art-stone-800));
+}
+:where(#top) #skills .editor .tabs {
+  border-color: light-dark(var(--line), var(--iter-art-stone-800));
+}
+:where(#top) #skills .editor :is(.revision, .original) {
+  background-clip: border-box;
+}
+@media (max-width: 760px) {
+  :where(#top) #skills .editor .original {
+    width: 94%;
+  }
+}
+
+/* Show the previous story in the fade without changing the track length. */
+:where(#top) #proof .stories {
+  position: relative;
+}
+:where(#top) #proof .stories > div:first-child {
+  position: absolute;
+  inset: 0 100% 0 auto;
+}
+
+:where(#top) footer .seal {
+  border-radius: 0;
+}
+:where(#top) footer .langs summary {
+  gap: var(--iter-space-2);
+  justify-content: flex-start;
+  line-height: var(--iter-art-leading-21);
+  font-size: var(--iter-type-body-size);
+  letter-spacing: normal;
+}
+@media (min-width: 761px) {
+  :where(#top) footer .footMain .langs {
+    bottom: -80px;
+  }
+}

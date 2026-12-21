@@ -1,4 +1,3 @@
-version: "5.3"
 services:
   postgres: 
     image: postgres:18
@@ -11,7 +10,7 @@ services:
       POSTGRES_PASSWORD: iter_dev_password
       POSTGRES_DB: iter
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
 
 volumes:
   postgres_data:

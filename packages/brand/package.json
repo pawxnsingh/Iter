@@ -1,0 +1,13 @@
+{
+  "name": "@iter/brand",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./fonts.css": "./fonts/Geist.css",
+    "./fonts/*": "./fonts/*",
+    "./logo/*": "./logo/*",
+    "./artwork/*": "./artwork/*",
+    "./identity.css": "./identity.css",
+    "./identity": "./identity.ts"
+  }
+}

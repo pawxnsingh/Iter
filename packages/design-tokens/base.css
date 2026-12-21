@@ -1,0 +1,45 @@
+/* Use semantic utilities for nested themes. dark: follows the app root. */
+@custom-variant dark (&:where(:root[data-theme="dark"], :root[data-theme="dark"] *));
+
+@layer base {
+  html {
+    height: 100%;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  :root,
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+
+  [data-theme="light"] {
+    color-scheme: light;
+  }
+
+  body,
+  [data-theme] {
+    background-color: var(--iter-background);
+    color: var(--iter-text);
+  }
+
+  body {
+    font-family: var(--iter-sans);
+  }
+
+  ::selection {
+    background-color: var(--iter-selection-bg);
+    color: var(--iter-selection-text);
+  }
+
+  :focus-visible {
+    outline: var(--iter-focus-width) solid var(--iter-focus-ring);
+    outline-offset: var(--iter-focus-offset);
+  }
+}

@@ -1,0 +1,28 @@
+.stage {
+  position: relative;
+  height: clamp(240px, 32vw, min(640px, 100svh - 160px));
+  margin: calc(var(--iter-space-2) - clamp(var(--iter-space-4), 3vw, var(--iter-space-10))) 0
+    calc(var(--iter-space-4) - clamp(var(--iter-space-2), 1vw, var(--iter-space-3)));
+  overflow: hidden;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 767px) {
+  .stage {
+    margin-top: calc(var(--iter-space-4) - clamp(var(--iter-space-4), 3vw, var(--iter-space-10)));
+  }
+}
+/* Keep the canvas underneath the clickable row during the overlap. */
+.stage {
+  pointer-events: none;
+}
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: max(0px, clamp(16px, 3vw, 40px) - 8px) 0 0;
+  pointer-events: auto;
+}

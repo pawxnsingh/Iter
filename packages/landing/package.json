@@ -1,0 +1,23 @@
+{
+  "name": "@iter/landing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/Landing.jsx",
+    "./loading": "./src/Loading.jsx",
+    "./site": "./site.ts",
+    "./styles.css": "./src/styles.css",
+    "./motion": "./src/motion.mjs",
+    "./data": "./src/data.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@iter/brand": "workspace:*",
+    "@iter/design-tokens": "workspace:*",
+    "@iter/ui": "workspace:*",
+    "gsap": "3.15.1",
+    "react": "19.3.1",
+    "three": "0.160.0"
+  }
+}

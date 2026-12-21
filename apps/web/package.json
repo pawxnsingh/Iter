@@ -6,14 +6,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:landing": "node --test tests/landing.test.mjs",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@iter/brand": "workspace:*",
+    "@iter/design-tokens": "workspace:*",
+    "@iter/landing": "workspace:*",
+    "@iter/ui": "workspace:*",
     "next": "16.5.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

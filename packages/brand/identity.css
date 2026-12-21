@@ -1,0 +1,96 @@
+/* Monochrome versions inherit the foreground of their surroundings. */
+.iter-lockup,
+.iter-mark {
+  display: inline-block;
+  background-color: currentColor;
+  vertical-align: middle;
+}
+.iter-lockup {
+  width: 3.575em;
+  aspect-ratio: 286 / 100;
+  mask: url("./logo/iter-lockup-ink.svg") left center / contain no-repeat;
+}
+.iter-mark {
+  width: 1em;
+  aspect-ratio: 1;
+  mask: url("./logo/iter-mark-ink.svg") center / contain no-repeat;
+}
+@media (forced-colors: active) {
+  .iter-lockup, .iter-mark {
+    forced-color-adjust: none;
+    background-color: CanvasText;
+  }
+}
+
+/* The original SVG masks define the silhouette throughout the cut.
+   Split the paint down the gap between the slashes. The letters stay still. */
+@media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  :is(.iter-mark, .iter-lockup)[data-iter-cut] {
+    position: relative;
+    background-color: transparent;
+    --cut-width: 100%;
+    --cut-delay: var(--iter-instant);
+  }
+  .iter-lockup[data-iter-cut] {
+    --cut-width: calc(100% / 2.86);
+    background-image: linear-gradient(to right, transparent 38%, currentColor 38%);
+  }
+  [data-iter-cut]::before,
+  [data-iter-cut]::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    top: 8%;
+    height: 84%;
+    width: var(--cut-width);
+    clip-path: polygon(0 0, 67% 0, 33% 100%, 0 100%);
+    /* A 2.5x strip travels 1.5 slash heights. The blue band occupies 25%
+       of one slash height, with a 12% gap ahead and a 13% gap behind. */
+    background-image: linear-gradient(
+      var(--cut-direction, to bottom),
+      currentColor 40%, transparent 40% 44.8%,
+      var(--iter-logo-cut) 44.8% 54.8%, transparent 54.8% 60%, currentColor 60%
+    );
+    background-size: 100% 250%;
+    background-repeat: no-repeat;
+    animation-name: iter-cut;
+    animation-duration: var(--iter-cut-sweep);
+    animation-delay: var(--cut-delay);
+    animation-timing-function: var(--iter-ease-cut);
+    animation-fill-mode: both;
+  }
+  [data-iter-cut]::after {
+    --cut-direction: to top;
+    clip-path: polygon(67% 0, 100% 0, 100% 100%, 33% 100%);
+    animation-name: iter-cut-down;
+    animation-delay: calc(var(--cut-delay) + var(--iter-cut-stagger));
+  }
+  :is(.iter-mark, .iter-lockup)[data-iter-cut="loop"] {
+    --cut-delay: var(--iter-cut-lead);
+  }
+  [data-iter-cut="loop"]::before,
+  [data-iter-cut="loop"]::after {
+    animation-duration: var(--iter-cut-cycle);
+    animation-timing-function: var(--iter-ease-cut-loop);
+    animation-iteration-count: infinite;
+  }
+}
+
+@keyframes iter-cut {
+  from { background-position-y: 0%; }
+  to { background-position-y: 100%; }
+}
+@keyframes iter-cut-down {
+  from { background-position-y: 100%; }
+  to { background-position-y: 0%; }
+}
+
+.iter-loading {
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  font-size: var(--iter-icon-xl);
+  background: var(--iter-background);
+  color: var(--iter-text);
+}

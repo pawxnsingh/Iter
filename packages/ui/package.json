@@ -1,0 +1,24 @@
+{
+  "name": "@iter/ui",
+  "version": "0.1.0",
+  "private": true,
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --outDir dist && node --test test/*.test.cjs"
+  },
+  "peerDependencies": {
+    "@iter/design-tokens": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "@iter/design-tokens": "workspace:*",
+    "@types/react": "^19",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "^5"
+  }
+}

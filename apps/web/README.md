@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Iter web
 
-## Getting Started
+Run `pnpm install --frozen-lockfile` at the repository root, then `pnpm --filter web dev`. The root route renders the landing page. Its styles are scoped to the page so they do not restyle application screens.
 
-First, run the development server:
+## Shared packages
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- `@iter/brand` owns the name, slash mark, wordmark, fonts and favicon. The Next favicon links to the package ICO.
+- `@iter/design-tokens` owns the theme, typography, spacing, illustration palette, motion and shared base styles.
+- `@iter/ui` supplies action links and segmented controls.
+- `@iter/landing` owns the sections, copy, metadata, links, media, responsive layouts, SVG paths, canvas geometry and interactions. Three.js and GSAP are dependencies of that package.
+
+## Changing the accent
+
+Edit `palette["royal-blue"]` in `packages/design-tokens/tokens.json` and run `pnpm --filter @iter/design-tokens build`. Commit the resolved JSON and generated CSS together. Check the light and dark contrast tests when adjusting text or focus colors.
+
+To preview a different accent in a running browser, set `--iter-accent` on the document root. The ribbon, its fallback, illustration tints, spend chart and footer gradient respond immediately. Remove the override to restore the package value. Status colors and alternative ribbon colors have separate semantic tokens.
+
+## Verification
+
+```sh
+pnpm --filter @iter/design-tokens test
+pnpm --filter @iter/ui test
+pnpm --filter web test:landing
+pnpm --filter web lint
+pnpm --filter web build
+pnpm --filter web exec playwright install chromium
+pnpm --filter web test:e2e
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Browser tests start the production build on local port 4243. They cover desktop and phone interactions, keyboard controls, theme persistence and layouts from 320px through 1920px.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Before publication
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The current landing page preserves the reference's marketing content for visual comparison. Customer names, attributed quotes, usage numbers, benchmarks, security and compliance statements, and agency credits describe the reference product. Confirm or replace them for Iter before launch.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Sign-in, demo, pricing, social, legal, product and customer links still point to the reference destinations. The package installation example still names the real reference package. Review the destinations in `Landing.jsx`, `menus.jsx` and `data.mjs` under `packages/landing/src` before publishing. The root route requests no indexing while this content is in place.
