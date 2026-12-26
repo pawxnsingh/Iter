@@ -16,6 +16,7 @@ members = [
     "db",
     "harness",
     "iter-workspace",
+    "observability",
 ]
 
 [[package]]
@@ -80,6 +81,7 @@ dependencies = [
     { name = "config" },
     { name = "db" },
     { name = "fastapi", extra = ["standard"] },
+    { name = "observability" },
 ]
 
 [package.metadata]
@@ -87,6 +89,7 @@ requires-dist = [
     { name = "config", editable = "packages/config" },
     { name = "db", editable = "packages/db" },
     { name = "fastapi", extras = ["standard"], specifier = ">=0.165.1" },
+    { name = "observability", editable = "packages/observability" },
 ]
 
 [[package]]
@@ -327,6 +330,7 @@ source = { editable = "packages/db" }
 dependencies = [
     { name = "alembic" },
     { name = "asyncpg" },
+    { name = "config" },
     { name = "sqlalchemy", extra = ["asyncio"] },
 ]
 
@@ -334,6 +338,7 @@ dependencies = [
 requires-dist = [
     { name = "alembic", specifier = ">=1.20.1" },
     { name = "asyncpg", specifier = ">=0.32.0" },
+    { name = "config", editable = "packages/config" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = ">=2.1.10" },
 ]
 
@@ -639,6 +644,12 @@ wheels = [
 name = "harness"
 version = "0.1.0"
 source = { editable = "apps/harness" }
+dependencies = [
+    { name = "observability" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "observability", editable = "packages/observability" }]
 
 [[package]]
 name = "httpcore"
@@ -964,6 +975,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec9
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
 ]
+
+[[package]]
+name = "observability"
+version = "0.1.0"
+source = { editable = "packages/observability" }
 
 [[package]]
 name = "opentelemetry-api"

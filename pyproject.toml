@@ -13,4 +13,5 @@ members = [
     "apps/harness",
     "packages/db",
     "packages/config",
+    "packages/observability",
 ]

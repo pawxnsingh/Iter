@@ -9,6 +9,7 @@ dependencies = [
     "config",
     "db",
     "fastapi[standard]>=0.165.1",
+    "observability",
 ]
 
 [project.scripts]
@@ -21,3 +22,4 @@ build-backend = "uv_build"
 [tool.uv.sources]
 db = { workspace = true }
 config = { workspace = true }
+observability = { workspace = true }
