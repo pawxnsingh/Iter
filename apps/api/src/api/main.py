@@ -9,6 +9,7 @@ from api.exception_handlers import register_exception_handlers
 from api.lifespan import lifespan
 from api.middleware.request_id import RequestIDMiddleware
 from api.middleware.request_logging import RequestLoggingMiddleware
+from api.routers import health, v1
 
 
 def create_app() -> ASGIApp:
@@ -17,13 +18,8 @@ def create_app() -> ASGIApp:
 
     register_exception_handlers(app)
 
-    @app.get("/")
-    async def health():
-        return {"status": "server is still rollin"}
-
-    # Wrap FastAPI so CORS also applies to its unhandled error responses.
-    cors = CORSMiddleware(
-        app,
+    app.add_middleware(
+        CORSMiddleware,
         allow_origins=settings.cors_origins,
         allow_credentials=False,
         allow_methods=("GET", "POST", "PUT", "PATCH", "DELETE"),
@@ -31,7 +27,17 @@ def create_app() -> ASGIApp:
         expose_headers=("X-Request-ID",),
         max_age=600,
     )
-    return RequestIDMiddleware(RequestLoggingMiddleware(cors))
+    app.add_middleware(RequestLoggingMiddleware)
+    app.add_middleware(RequestIDMiddleware)
+
+    app.include_router(health.router)
+    app.include_router(v1.router)
+
+    @app.get("/")
+    async def root():
+        return {"status": "server is still rollin"}
+
+    return app
 
 
 def main() -> None:
