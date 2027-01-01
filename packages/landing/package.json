@@ -5,6 +5,8 @@
   "type": "module",
   "exports": {
     ".": "./src/Landing.jsx",
+    "./brand": "./src/Brand.jsx",
+    "./ribbon": "./src/Ribbon.jsx",
     "./loading": "./src/Loading.jsx",
     "./site": "./site.ts",
     "./styles.css": "./src/styles.css",

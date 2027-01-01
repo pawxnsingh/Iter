@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Local Compose only. Run from the source checkout, never against a remote DB.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+umask 077
+
+docker compose up -d --wait postgres
+compose_psql() {
+  docker compose exec -T postgres psql -X -v ON_ERROR_STOP=1 -U iter -d iter "$@"
+}
+
+ensure_local_role() {
+  local role=$1 file=$2 prefix suffix password line
+  prefix="DATABASE_URL=postgresql+asyncpg://$role:"
+  suffix="@127.0.0.1:5432/iter"
+  if [[ ! -e $file ]]; then
+    if [[ $(echo "SELECT count(*) FROM pg_roles WHERE rolname='$role'" | compose_psql -At) != 0 ]]; then
+      echo "Restore $file for the existing $role role before running this command." >&2
+      exit 1
+    fi
+    (set -C; printf '%s%s%s\n' "$prefix" "$(openssl rand -hex 32)" "$suffix" > "$file")
+  fi
+  line=$(<"$file")
+  password=${line#"$prefix"}
+  password=${password%"$suffix"}
+  if [[ ! $password =~ ^[a-f0-9]{64}$ || $line != "$prefix$password$suffix" ]]; then
+    echo "Unexpected database URL in $file" >&2
+    exit 1
+  fi
+  compose_psql <<SQL
+SELECT 'CREATE ROLE $role LOGIN NOSUPERUSER NOBYPASSRLS NOCREATEDB NOCREATEROLE NOINHERIT PASSWORD ' || quote_literal('$password')
+ WHERE NOT EXISTS (SELECT FROM pg_roles WHERE rolname = '$role') \gexec
+SQL
+}
+
+ensure_local_role iter_migrator .env.migrations
+ensure_local_role iter_api .env.runtime
+ensure_local_role iter_worker .env.worker
+tables="users identities login_sessions workspaces memberships invitations teams team_members installations repositories webhook_deliveries sessions session_repositories session_events workflow_starts"
+compose_psql <<SQL
+GRANT USAGE, CREATE ON SCHEMA public TO iter_migrator;
+GRANT USAGE ON SCHEMA public TO iter_api, iter_worker;
+-- Adopt only Iter tables previously created by the Compose bootstrap user.
+SELECT format('ALTER TABLE public.%I OWNER TO iter_migrator', tablename)
+FROM pg_tables WHERE schemaname = 'public' AND tableowner = 'iter'
+AND tablename = ANY(string_to_array('alembic_version $tables', ' ')) \gexec
+SQL
+
+migrations=$(<.env.migrations)
+DATABASE_URL=${migrations#DATABASE_URL=} uv run --all-packages alembic -c packages/db/alembic.ini upgrade head
+compose_psql <<SQL
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE ${tables// /, } TO iter_api;
+GRANT SELECT ON TABLE ${tables// /, } TO iter_worker;
+GRANT UPDATE ON workspaces, sessions, session_repositories, workflow_starts, installations TO iter_worker;
+GRANT INSERT ON session_events TO iter_worker;
+SQL
+echo 'Ready. Run the API from the repo root without an exported DATABASE_URL.'

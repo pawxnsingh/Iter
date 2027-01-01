@@ -1,0 +1,68 @@
+.page {
+  --form-width: 22rem;
+  display: grid;
+  grid-template-columns: minmax(25rem, 44%) 1fr;
+  min-height: 100dvh;
+  padding: var(--iter-space-4);
+}
+
+.panel {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--iter-space-12);
+  padding: var(--iter-space-4) clamp(var(--iter-space-6), 3vw, var(--iter-space-16));
+}
+
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--iter-space-6);
+  place-self: center;
+  width: min(100%, var(--form-width));
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--iter-space-2);
+}
+
+.art {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--iter-radius-large);
+  background: var(--iter-surface);
+}
+
+.mountain {
+  object-fit: cover;
+  object-position: 80% center;
+}
+
+@media (width < 48rem) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: clamp(8rem, 31svh, 19rem) 1fr;
+    padding: var(--iter-space-3);
+  }
+
+  .art {
+    grid-row: 1;
+  }
+
+  .panel {
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-columns: minmax(0, var(--form-width));
+    justify-content: center;
+    padding: var(--iter-space-6) var(--iter-space-3) var(--iter-space-12);
+    gap: var(--iter-space-4);
+  }
+
+  .footer {
+    align-self: end;
+    padding-top: var(--iter-space-6);
+  }
+}

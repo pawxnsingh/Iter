@@ -1,4 +1,18 @@
 import { brandName } from "@iter/brand/identity";
+// Only link to destinations available on this site.
+const sections = new Map([
+  ["products/token-intelligence", "#workstreams"],
+  ["cost-per-pr", "#factory"],
+  ["products/engineering-intelligence", "#human"],
+  ["products/router", "#routing"],
+  ["ai-skills", "#ai-skills"],
+  ["customers", "#proof"],
+  ["security", "#security"],
+  ["enterprise", "#security"],
+]);
+export const landingHref = (path) =>
+  path?.startsWith("#") || path?.startsWith("/") ? path : sections.get(path);
+
 export const groups = {
   Observability: {
     "Org observability": "products/token-intelligence",
@@ -20,8 +34,7 @@ export const groups = {
   Enterprise: {
     Deployment: "enterprise",
     Customers: "customers",
-    Security: "https://trust.weaveos.com/",
-    "Book a demo": "demo",
+    Security: "#security",
   },
   Resources: {
     Blog: "blog",
@@ -90,14 +103,14 @@ export const stories = [
     "Bytes AI",
     "Muthana Alhadrab",
     "CTO",
-    "how-bytes-ai-lifted-engineering-output-30-by-making-every-engineers-weave-profile-visible",
+    "bytes-ai",
   ],
   ["Telnyx", "David Casem", "Co-founder and CEO", "telnyx-article"],
   [
     "OpenZeppelin",
     "Daniel Carmo",
     "Director",
-    "from-blind-spots-to-bottleneck-detection-how-openzeppelin-saved-four-weeks-of-engineering-time-with-weave",
+    "openzeppelin",
   ],
   [
     "StrongSuit",
@@ -152,7 +165,7 @@ export const footerLists = {
     Pricing: "pricing",
     Customers: "customers",
     About: "company",
-    Careers: "https://jobs.ashbyhq.com/weave-os",
+    Careers: null,
     "Consulting partners": "partnerships",
     "Private equity": "partnerships/private-equity",
     "Inference partners": "partnerships/inference",

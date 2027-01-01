@@ -1,7 +1,8 @@
 import uvicorn
-from config import APISettings
+from config import APISettings, AuthSettings
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from observability import get_logging_config
 from starlette.types import ASGIApp
 
@@ -15,6 +16,7 @@ from api.routers import health, v1
 def create_app() -> ASGIApp:
     settings = APISettings()
     app = FastAPI(lifespan=lifespan)
+    app.state.auth_settings = AuthSettings()
 
     register_exception_handlers(app)
 
@@ -34,8 +36,10 @@ def create_app() -> ASGIApp:
     app.include_router(v1.router)
 
     @app.get("/")
-    async def root():
-        return {"status": "server is still rollin"}
+    async def root() -> JSONResponse:
+        return JSONResponse(
+            {"status": "server is still rollin"},
+        )
 
     return app
 

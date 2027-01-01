@@ -5,7 +5,9 @@ from config.base import SettingsBase
 
 
 class DatabaseSettings(SettingsBase):
-    model_config = SettingsConfigDict(env_prefix="DATABASE_")
+    model_config = SettingsConfigDict(
+        env_prefix="DATABASE_", env_file=(".env", ".env.runtime")
+    )
 
     url: PostgresDsn = Field(description="PostgreSQL database URL")
     pool_size: int = Field(

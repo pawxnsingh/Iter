@@ -1,5 +1,6 @@
 import { brandName } from "@iter/brand/identity";
 import { useState } from "react";
+import { landingHref } from "./data.mjs";
 const lists = {
   Observability: [
     [
@@ -99,14 +100,6 @@ const lists = {
       "Wooly",
       "How does AI-assisted output compare across teams?",
     ],
-    [
-      "Open source",
-      "Code you can audit and run yourself",
-      "https://github.com/weave-os/router",
-      "Open source",
-      "Connect the client you use",
-      "npx @weave-os/router",
-    ],
     [`${brandName} Research`, "Reports on AI and engineering", "research"],
   ],
   Enterprise: [
@@ -119,9 +112,9 @@ const lists = {
     [
       "Trust center",
       "Security reports and policies",
-      "https://trust.weaveos.com/",
+      "#security",
     ],
-    ["Book a demo", "Walk through deployment and security", "demo"],
+    ["Sign up", "Get started with GitHub", "/login"],
   ],
   Resources: [
     [
@@ -149,7 +142,6 @@ const lists = {
     ["Company", "About, careers and partnerships", "company"],
   ],
 };
-const path = (p) => (p.startsWith("https:") ? p : "https://weaveos.com/" + p);
 export function Menu({ label }) {
   const [idx, set] = useState(0),
     list = lists[label],
@@ -159,7 +151,7 @@ export function Menu({ label }) {
     return (
       <a
         key={name}
-        href={path(url)}
+        href={landingHref(url)}
         onMouseEnter={() => set(i)}
         onFocus={() => set(i)}
         data-hot={idx === i}
@@ -211,7 +203,7 @@ export function Menu({ label }) {
           </div>
         </>
       )}
-      <a className="menuBottom" href={path(last[2])}>
+      <a className="menuBottom" href={landingHref(last[2])}>
         {last[0]} <span>{last[1]}</span>
         <b>→</b>
       </a>

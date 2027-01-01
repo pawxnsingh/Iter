@@ -3,7 +3,11 @@ from logging.config import fileConfig
 
 from alembic import context
 from config import DatabaseSettings
-from db import Base
+from db import (
+    Base,
+    auth,  # noqa: F401  Register authentication tables for autogeneration.
+    workspaces,  # noqa: F401  Register tenant-scoped tables.
+)
 from sqlalchemy import pool
 from sqlalchemy.engine import Connection
 from sqlalchemy.ext.asyncio import create_async_engine

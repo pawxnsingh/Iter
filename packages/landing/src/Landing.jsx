@@ -2,28 +2,30 @@
 import { feedback } from "@iter/design-tokens/motion.mjs";
 import { partnerLogos, storyLogos } from "./media.mjs";
 import { brandName } from "@iter/brand/identity";
-import { playLogoCut } from "@iter/brand/logo/cut.mjs";
-import { useEffect, useState, useRef, useSyncExternalStore } from "react";
-import { ButtonLink, SegmentedControl } from "@iter/ui";
+import Brand from "./Brand";
+import { useEffect, useState, useRef } from "react";
+import { ButtonLink, GitHubMark, SegmentedControl, ThemeSwitch } from "@iter/ui";
 import { Menu } from "./menus";
 import { Chapter, Field } from "./visuals";
 import { Orb, SkillIcon } from "./Globe";
-import { languages, footerLists, summaries } from "./data.mjs";
+import { landingHref, languages, footerLists, summaries } from "./data.mjs";
 import Ribbon from "./Ribbon";
 import { groups, names, logos, skills, stories } from "./data.mjs";
 import { CostPlot, Icon, TileLines } from "./Details";
 import { RouterDial } from "./RouterDial";
 import { TokenStrip } from "./playback";
 import { Spend } from "./Activity";
-const base = "https://weaveos.com/",
-  signup = "https://app.weaveos.com/sign-up",
-  github = "https://github.com/weave-os/router";
-const href = (p) =>
-  p.startsWith("https:") || p.startsWith("#") ? p : base + p;
-function Button({ to = "demo", children = "Book a demo", alt = false }) {
+function SignUp() {
   return (
-    <ButtonLink href={href(to)} variant={alt ? "neutral" : "primary"}
-      className={alt ? "btn alt" : "btn"}>
+    <ButtonLink href="/login" className="btn gap-2">
+      <GitHubMark />
+      Sign up
+    </ButtonLink>
+  );
+}
+function Button({ to = "/login", children }) {
+  return (
+    <ButtonLink href={landingHref(to)} className="btn">
       {children}
     </ButtonLink>
   );
@@ -31,38 +33,13 @@ function Button({ to = "demo", children = "Book a demo", alt = false }) {
 function Actions() {
   return (
     <div className="actions">
-      <Button />
-      <Button to={signup} alt>
-        Start for free
-      </Button>
+      <Button>Start for free</Button>
     </div>
   );
 }
-function Brand({ symbol = false }) {
-  return (
-    <a
-      className="brand"
-      href="#top"
-      aria-label={`${brandName} home`}
-      onPointerEnter={symbol ? undefined : playLogoCut}
-      onFocus={symbol ? undefined : playLogoCut}
-    >
-      <span className={symbol ? "iter-mark" : "iter-lockup"} aria-hidden="true" />
-    </a>
-  );
-}
-function Links({ links, icons }) {
+function Links({ links }) {
   return Object.entries(links).map(([key, path]) => (
-    <a key={key} href={href(path)}>
-      {icons && <Icon name={key.split(" ")[0]} />}
-      {icons && key.startsWith("GitHub ") ? (
-        <>
-          GitHub <span>{key.slice(7)}</span>
-        </>
-      ) : (
-        key
-      )}
-    </a>
+    <a key={key} href={landingHref(path)}>{key}</a>
   ));
 }
 function Navigation() {
@@ -191,18 +168,12 @@ function Navigation() {
               {open === label && <Menu label={label} />}
             </div>
           ))}
-          <a onMouseEnter={() => setOpen("")} href={base + "pricing"}>
+          <a onMouseEnter={() => setOpen("")}>
             Pricing
-          </a>
-          <a className="mobile" href={github}>
-            GitHub <span>6.5k</span>
           </a>
           {mobile && (
             <div className="phoneFoot">
-              <Button to={signup} alt>
-                Sign in
-              </Button>
-              <Button />
+              <SignUp />
             </div>
           )}
         </nav>
@@ -212,13 +183,7 @@ function Navigation() {
             if (!mobile) setOpen("");
           }}
         >
-          <a className="git" href={github}>
-            GitHub <span>6.5k</span>
-          </a>
-          <a className="signin" href={signup}>
-            Sign in
-          </a>
-          <Button />
+          <SignUp />
           <button
             className="mobile"
             aria-label={mobile ? "Close menu" : "Open menu"}
@@ -334,11 +299,6 @@ function Title({ tag, title, copy, url, action }) {
       <h2>{title}</h2>
       {copy && <p>{copy}</p>}
       <Button to={url}>{action}</Button>
-      {tag === "Routing" && (
-        <Button to={github} alt>
-          {brandName} Router on GitHub
-        </Button>
-      )}
     </div>
   );
 }
@@ -495,10 +455,10 @@ function Org() {
             </div>
           </div>
         </Card>
-        <a className="tile blue" href={base + "products/token-intelligence"}>
+        <a className="tile blue" href="#workstreams">
           <TileLines />
         </a>
-        <a className="tile olive" href={base + "cost-per-pr"}>
+        <a className="tile olive" href="#factory">
           <TileLines factory />
         </a>
         <Card title="AI adoption across your team">
@@ -536,17 +496,16 @@ function Org() {
     </section>
   );
 }
-function Tabs({ labels, value, select, icons = false, cues = false }) {
+function Tabs({ labels, value, select, cues = false }) {
   return (
     <SegmentedControl
-      label={icons ? "Theme" : cues ? "Highlight a phrase" : "Select a skill"}
+      label={cues ? "Highlight a phrase" : "Select a skill"}
       className="tabs"
       value={value}
       onValueChange={select}
       options={labels.map((label, i) => ({
         label,
-        iconOnly: icons,
-        content: icons ? <Icon name={label} /> : cues ? (
+        content: cues ? (
           <><Icon name={i === 0 ? "decision" : "question"} />{label}</>
         ) : label,
       }))}
@@ -638,9 +597,9 @@ function Engineering() {
           </div>
         </Card>
         <Card title="From session to pull request" skin="wine">
-          <p>A 30-minute walkthrough with your own repos and agents.</p>
+          <p>Connect your GitHub repositories to get started.</p>
           <Button>
-            Book a demo
+            Sign up
             <Icon name="arrow" />
           </Button>
           <div className="codeViewport">
@@ -764,7 +723,6 @@ function InstallDial() {
   );
 }
 function Routing() {
-  const [copy, setCopy] = useState("Copy");
   return (
     <section className="part" id="routing">
       <Title
@@ -832,25 +790,6 @@ function Routing() {
             changes.
           </p>
           <InstallDial />
-          <button
-            className="command"
-            aria-label="Copy install command"
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText("npx @weave-os/router");
-                setCopy("Copied ✓");
-                setTimeout(() => setCopy("Copy"), feedback.clipboard);
-              } catch {
-                setCopy("Select the command above to copy");
-              }
-            }}
-          >
-            <span>$</span>
-            <code>npx @weave-os/router</code>
-            <span role="status">
-              {copy === "Copy" ? <Icon name="copy" /> : copy}
-            </span>
-          </button>
         </Card>
       </div>
     </section>
@@ -1003,12 +942,8 @@ function Proof() {
         <div className={"ticker stories" + (pause ? " paused" : "")}>
           {[-1, 0, 1].map((n) => (
             <div key={n} aria-hidden={!!n}>
-              {stories.map(([company, name, role, path], i) => (
-                <a
-                  tabIndex={n ? -1 : 0}
-                  key={name}
-                  href={base + "blog/" + path}
-                >
+              {stories.map(([company, name, role], i) => (
+                <a key={name}>
                   <h3>
                     {/* Local wordmarks retain their intrinsic dimensions in the scrolling rail. */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -1045,32 +980,7 @@ function Proof() {
     </section>
   );
 }
-function readTheme() {
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "light" || saved === "dark") return saved;
-  } catch {
-    // Private browsers can disable storage.
-  }
-  return "system";
-}
-function subscribeTheme(update) {
-  window.addEventListener("storage", update);
-  return () => window.removeEventListener("storage", update);
-}
 function Footer() {
-  const saved = useSyncExternalStore(subscribeTheme, readTheme, () => "system");
-  const [preference, set] = useState(null);
-  const theme = preference ?? saved;
-  useEffect(() => {
-    const root = document.documentElement;
-    const previous = root.dataset.theme;
-    root.dataset.theme = theme;
-    return () => {
-      if (previous) root.dataset.theme = previous;
-      else delete root.dataset.theme;
-    };
-  }, [theme]);
   return (
     <footer className="wrap">
       <div className="footTop">
@@ -1097,17 +1007,6 @@ function Footer() {
               {brandName} follows your AI spend from the ticket to the merged pull
               request, shows what it bought, and spends it better.
             </div>
-            <div>
-              <Links
-                icons
-                links={{
-                  LinkedIn: "https://linkedin.com/company/weave-dev/",
-                  X: "https://x.com/workweave",
-                  YouTube: "https://www.youtube.com/@weave-os",
-                  "GitHub 6.5k": "https://github.com/weave-os",
-                }}
-              />
-            </div>
           </div>
           <div className="stamp">
             <svg
@@ -1125,10 +1024,8 @@ function Footer() {
               ))}
             </svg>
             <span>Measured, routed and shipped</span>
-            <span>by the team at</span>
             <span className="authors">
-              <span>{brandName}</span>with
-              <a href="https://assemblybyluca.com/">Assembly by Luca</a>
+              by <a href="https://www.linkedin.com/in/pawxnsingh/">Pawan Singh</a>
             </span>
             <span>From every session</span>
             <TokenStrip />
@@ -1159,24 +1056,11 @@ function Footer() {
           {brandName} <span>© 2026</span>
         </span>
         <div className="legal">
-          <a href="https://trust.weaveos.com/">Security</a>
-          <a href="https://trust.mycroft.io/weave/subprocessors">
-            Subprocessors
-          </a>
-          <a href={base + "privacy"}>Privacy policy</a>
-          <a href={base + "terms"}>Terms of service</a>
-          <Tabs
-            icons
-            labels={["Light", "Dark", "System"]}
-            value={["light", "dark", "system"].indexOf(theme)}
-            select={(i) => {
-              const t = ["light", "dark", "system"][i];
-              set(t);
-              try {
-                localStorage.setItem("theme", t);
-              } catch {}
-            }}
-          />
+          <a href="#security">Security</a>
+          <a>Subprocessors</a>
+          <a>Privacy policy</a>
+          <a>Terms of service</a>
+          <ThemeSwitch className="tabs" />
         </div>
       </div>
     </footer>
@@ -1262,7 +1146,7 @@ export default function Landing() {
               <br />
               <span>platform</span>
             </h2>
-            <p>Book a demo, or start measuring for free.</p>
+            <p>Start measuring for free.</p>
             <Actions />
           </section>
         </div>

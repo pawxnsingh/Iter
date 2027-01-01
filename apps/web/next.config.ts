@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Avoid logging OAuth codes and state in development.
+  logging: { incomingRequests: { ignore: [/^\/auth\/github\/callback/] } },
   experimental: {
     agentFeedback: true,
   },

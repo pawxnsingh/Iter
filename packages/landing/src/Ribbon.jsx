@@ -1,3 +1,6 @@
+"use client";
+
+import "@iter/design-tokens/art.css";
 import { ribbon } from "@iter/design-tokens/motion.mjs";
 import { observeTheme, readColors } from "./theme.mjs";
 import { vertexShader, fragmentShader } from "./glass.mjs";
@@ -130,7 +133,7 @@ function glass(T, canvas) {
   };
 }
 
-export default function Ribbon() {
+export default function Ribbon({ className = styles.hero }) {
   const root = useRef(null);
   useGSAP(() => {
     const el = root.current,
@@ -249,15 +252,15 @@ export default function Ribbon() {
       draw();
     }
     function move(e) {
-      const r = el.getBoundingClientRect();
-      pointer = { x: e.clientX - r.left, y: e.clientY - r.top };
+      // Offsets stay in stage coordinates when the stage is rotated.
+      pointer = { x: e.offsetX, y: e.offsetY };
     }
     function leave() {
       pointer = null;
     }
     function tap(e) {
       const now = e.timeStamp,
-        x = e.clientX;
+        x = e.offsetX;
       sequence =
         now - lastTime <= ribbon.tapWindow && x - lastX > 0.6 * frame.pitch
           ? sequence + 1
@@ -330,7 +333,7 @@ export default function Ribbon() {
     };
   }, []);
   return (
-    <div className={styles.stage} ref={root} aria-hidden="true">
+    <div className={`${styles.stage} ${className}`} ref={root} aria-hidden="true">
       <canvas />
       <canvas />
     </div>

@@ -180,12 +180,13 @@ body:where(:has(#top)) {
   line-height: var(--iter-type-body-line-height);
 }
 :where(#top) .bar .btn {
-  min-height: 32px;
+  min-height: var(--iter-control-height-md);
   padding: 0 var(--iter-space-3);
 }
-:where(#top) .btn.alt {
-  background: var(--raised);
-  color: var(--ink);
+@media (pointer: coarse) {
+  :where(#top) .bar .btn {
+    min-height: var(--iter-target-touch);
+  }
 }
 :where(#top) .actions {
   gap: var(--iter-space-2);
@@ -709,7 +710,6 @@ body:where(:has(#top)) {
   :where(#top) .mobile {
     display: block;
   }
-  :where(#top) .signin,
   :where(#top) .bar nav {
     display: none;
   }

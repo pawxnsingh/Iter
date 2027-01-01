@@ -42,3 +42,6 @@ next-env.d.ts
 .terraform/
 *.tfstate
 *.tfstate.*
+
+# Local worker receipts
+/.iter/

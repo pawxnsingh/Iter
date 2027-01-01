@@ -1,5 +1,5 @@
 services:
-  postgres: 
+  postgres:
     image: postgres:18
     container_name: iter-postgres
     restart: unless-stopped
@@ -11,6 +11,22 @@ services:
       POSTGRES_DB: iter
     volumes:
       - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "iter", "-d", "iter", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  temporal:
+    image: temporalio/temporal:1.11.0
+    command: ["server", "start-dev", "--ip", "0.0.0.0", "--db-filename", "/data/temporal.db"]
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:7233:7233"
+      - "127.0.0.1:8233:8233"
+    volumes:
+      - temporal_data:/data
 
 volumes:
+  temporal_data:
   postgres_data:
