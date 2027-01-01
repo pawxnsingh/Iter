@@ -58,7 +58,7 @@ async function Session({ searchParams }: PageProps<"/login">) {
         <h1 className="text-heading xl:text-display-small">
           {account ? "You’re signed in" : `Welcome to ${brandName}`}
         </h1>
-        <p className="break-words text-muted">
+        <p className="wrap-break-word text-muted">
           {account
             ? [account.display_name, "@" + account.username].filter(Boolean).join(" · ")
             : "Sign in or create an account to get started."}
